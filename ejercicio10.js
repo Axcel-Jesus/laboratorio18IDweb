@@ -1,0 +1,1 @@
+//Crear la expresión regular para quitar etiquetas HTML <h1>Hola</h1> -> Hola
