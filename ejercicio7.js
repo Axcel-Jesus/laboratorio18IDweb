@@ -9,3 +9,31 @@ Luego debe ejecutar las 4 operaciones y mostrar resultados. Si dividir lanza un 
 Error en división: “mensaje”.
 Crea un HTML que cargue app.js*/
 
+// app.js
+// Colaboré con ChatGPT
+
+import multiplicar, { dividir } from "./ejercicio7multiplicaDivision.js";
+import { sumar, restar } from "./ejercicio7sumaResta.js";
+function calcular() {
+    const a=parseFloat(document.getElementById("a").value);
+    const b=parseFloat(document.getElementById("b").value);
+    const operacion=document.getElementById("operacion").value;
+    let resultado=document.getElementById("resultado");
+
+    try {
+        if (operacion === "sumar") {
+            resultado.textContent = sumar(a, b);
+        } else if (operacion === "restar") {
+            resultado.textContent = restar(a, b);
+        } else if (operacion === "multiplicar") {
+            resultado.textContent = multiplicar(a, b);
+        } else if (operacion === "dividir") {
+            resultado.textContent = dividir(a, b);
+        } else {
+            throw new Error("Operación no reconocida");
+        }
+    } catch (error) {
+        resultado.textContent = "Error: " + error.message;
+    }
+}
+window.calcular = calcular;
